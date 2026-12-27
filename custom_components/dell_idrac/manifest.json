@@ -1,0 +1,14 @@
+{
+  "domain": "dell_idrac",
+  "name": "Dell iDRAC + Proxmox",
+  "codeowners": ["@maringouin10"],
+  "config_flow": true,
+  "dependencies": [],
+  "documentation": "https://github.com/maringouin10/serveur-mom-ha",
+  "integration_type": "device",
+  "iot_class": "local_polling",
+  "issue_tracker": "https://github.com/maringouin10/serveur-mom-ha/issues",
+  "loggers": ["custom_components.dell_idrac", "pyghmi"],
+  "requirements": ["pyghmi>=1.5.60"],
+  "version": "1.0.0"
+}

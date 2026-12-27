@@ -1,0 +1,363 @@
+{
+  "config": {
+    "step": {
+      "user": {
+        "title": "Dell iDRAC",
+        "description": "Connexion à l'iDRAC (Redfish). L'IPMI sur LAN sert aux ventilateurs et de secours pour l'écran LCD : active-le dans iDRAC > Paramètres iDRAC > Réseau > Paramètres IPMI.",
+        "data": {
+          "host": "Adresse de l'iDRAC (IP ou nom)",
+          "username": "Utilisateur",
+          "password": "Mot de passe",
+          "verify_ssl": "Vérifier le certificat SSL",
+          "ipmi_enabled": "Utiliser l'IPMI sur LAN (ventilateurs, secours LCD)",
+          "ipmi_port": "Port IPMI"
+        }
+      },
+      "proxmox": {
+        "title": "Proxmox VE (facultatif)",
+        "description": "Jeton API au format utilisateur@realm!nomdujeton. Les commandes pour le créer avec les bons droits sont dans le README.",
+        "data": {
+          "pve_enabled": "Surveiller Proxmox",
+          "pve_host": "Adresse de Proxmox",
+          "pve_port": "Port",
+          "pve_token_id": "ID du jeton",
+          "pve_token_secret": "Secret du jeton",
+          "pve_verify_ssl": "Vérifier le certificat SSL"
+        }
+      },
+      "proxmox_node": {
+        "title": "Nœud Proxmox",
+        "data": {
+          "pve_node": "Nœud qui tourne sur ce serveur"
+        }
+      },
+      "reauth_confirm": {
+        "title": "Nouvelle authentification",
+        "data": {
+          "username": "Utilisateur iDRAC",
+          "password": "Mot de passe iDRAC",
+          "pve_token_secret": "Secret du jeton Proxmox"
+        }
+      }
+    },
+    "error": {
+      "cannot_connect": "Impossible de joindre l'iDRAC",
+      "invalid_auth": "Identifiants iDRAC refusés",
+      "unknown": "Erreur inattendue",
+      "ipmi_failed": "L'IPMI sur LAN ne répond pas : active-le dans l'iDRAC ou décoche cette option",
+      "pve_cannot_connect": "Impossible de joindre Proxmox",
+      "pve_invalid_auth": "Jeton Proxmox refusé ou droits insuffisants",
+      "pve_no_node": "Aucun nœud Proxmox visible avec ce jeton"
+    },
+    "abort": {
+      "already_configured": "Ce serveur est déjà configuré",
+      "reauth_successful": "Authentification mise à jour"
+    }
+  },
+  "options": {
+    "step": {
+      "init": {
+        "title": "Options",
+        "data": {
+          "scan_interval": "Rafraîchissement des données live (conso, températures, Proxmox)",
+          "slow_interval": "Rafraîchissement de l'inventaire et des journaux",
+          "fan_safety": "Sécurité ventilateurs : retour au mode auto Dell si trop chaud",
+          "fan_safety_temp": "Seuil de sécurité (CPU le plus chaud)"
+        }
+      }
+    }
+  },
+  "entity": {
+    "sensor": {
+      "power_consumption": {
+        "name": "Consommation"
+      },
+      "power_min": {
+        "name": "Consommation min"
+      },
+      "power_max": {
+        "name": "Consommation max"
+      },
+      "power_avg": {
+        "name": "Consommation moyenne"
+      },
+      "energy_total": {
+        "name": "Énergie"
+      },
+      "cpu_temp_max": {
+        "name": "CPU le plus chaud"
+      },
+      "system_health": {
+        "name": "Santé du système"
+      },
+      "cpu": {
+        "name": "Processeurs"
+      },
+      "memory_total": {
+        "name": "Mémoire"
+      },
+      "bios_version": {
+        "name": "Version BIOS"
+      },
+      "idrac_firmware": {
+        "name": "Firmware iDRAC"
+      },
+      "service_tag": {
+        "name": "Service Tag"
+      },
+      "firmware_inventory": {
+        "name": "Inventaire firmwares"
+      },
+      "last_sel": {
+        "name": "Dernier événement SEL"
+      },
+      "last_lclog": {
+        "name": "Dernier événement Lifecycle"
+      },
+      "lcd_display": {
+        "name": "Texte affiché sur le LCD"
+      },
+      "psu_input_power": {
+        "name": "{psu} puissance entrée"
+      },
+      "psu_output_power": {
+        "name": "{psu} puissance sortie"
+      },
+      "psu_voltage": {
+        "name": "{psu} tension"
+      },
+      "psu_current": {
+        "name": "{psu} courant"
+      },
+      "drive_health": {
+        "name": "{drive} état"
+      },
+      "drive_life": {
+        "name": "{drive} durée de vie restante"
+      },
+      "volume_health": {
+        "name": "{volume} RAID"
+      },
+      "pve_cpu": {
+        "name": "Utilisation CPU"
+      },
+      "pve_iowait": {
+        "name": "Attente E/S"
+      },
+      "pve_mem_pct": {
+        "name": "Utilisation RAM"
+      },
+      "pve_mem_used": {
+        "name": "RAM utilisée"
+      },
+      "pve_swap_pct": {
+        "name": "Utilisation swap"
+      },
+      "pve_rootfs_pct": {
+        "name": "Utilisation disque système"
+      },
+      "pve_load_1": {
+        "name": "Charge (1 min)"
+      },
+      "pve_load_5": {
+        "name": "Charge (5 min)"
+      },
+      "pve_load_15": {
+        "name": "Charge (15 min)"
+      },
+      "pve_boot": {
+        "name": "Dernier démarrage"
+      },
+      "pve_version": {
+        "name": "Version Proxmox"
+      },
+      "pve_guests_running": {
+        "name": "VMs/LXC actives"
+      },
+      "pve_storage": {
+        "name": "Stockage {storage}"
+      },
+      "guest_status": {
+        "name": "État"
+      },
+      "guest_cpu": {
+        "name": "CPU"
+      },
+      "guest_mem_pct": {
+        "name": "Utilisation RAM"
+      },
+      "guest_mem": {
+        "name": "RAM utilisée"
+      },
+      "guest_netin": {
+        "name": "Réseau entrant"
+      },
+      "guest_netout": {
+        "name": "Réseau sortant"
+      }
+    },
+    "binary_sensor": {
+      "server_power": {
+        "name": "Alimenté"
+      },
+      "system_problem": {
+        "name": "Problème système"
+      },
+      "idrac_problem": {
+        "name": "Problème iDRAC"
+      },
+      "psu_redundancy": {
+        "name": "Redondance alimentations perdue"
+      },
+      "fan_redundancy": {
+        "name": "Redondance ventilateurs perdue"
+      },
+      "psu_problem": {
+        "name": "{psu} problème"
+      },
+      "drive_failure": {
+        "name": "{drive} panne"
+      },
+      "nic_link": {
+        "name": "{nic} lien"
+      }
+    },
+    "switch": {
+      "server_power_switch": {
+        "name": "Alimentation serveur"
+      },
+      "identify_led": {
+        "name": "LED d'identification"
+      },
+      "fan_manual": {
+        "name": "Ventilateurs en manuel"
+      },
+      "guest_power": {
+        "name": "Allumée"
+      }
+    },
+    "button": {
+      "power_on": {
+        "name": "Démarrer"
+      },
+      "graceful_shutdown": {
+        "name": "Arrêt propre"
+      },
+      "force_off": {
+        "name": "Arrêt forcé"
+      },
+      "graceful_restart": {
+        "name": "Redémarrage propre"
+      },
+      "force_restart": {
+        "name": "Redémarrage forcé"
+      },
+      "power_cycle": {
+        "name": "Cycle d'alimentation"
+      },
+      "nmi": {
+        "name": "Envoyer NMI"
+      },
+      "clear_sel": {
+        "name": "Vider le journal SEL"
+      },
+      "reset_idrac": {
+        "name": "Redémarrer l'iDRAC"
+      },
+      "refresh": {
+        "name": "Rafraîchir l'inventaire"
+      },
+      "guest_reboot": {
+        "name": "Redémarrer"
+      },
+      "guest_stop": {
+        "name": "Arrêt forcé"
+      }
+    },
+    "select": {
+      "lcd_mode": {
+        "name": "Écran LCD",
+        "state": {
+          "dell_default": "Défaut Dell",
+          "off": "Éteint",
+          "custom": "Texte perso",
+          "power": "Conso live",
+          "power_temp": "Conso + température entrée",
+          "inlet_temp": "Température entrée",
+          "cpu_temp": "Températures CPU",
+          "hostname": "Nom d'hôte",
+          "service_tag": "Service Tag",
+          "pve_cpu": "Proxmox CPU / RAM",
+          "pve_vms": "VMs actives"
+        }
+      },
+      "boot_override": {
+        "name": "Prochain démarrage",
+        "state": {
+          "None": "Normal",
+          "Pxe": "Réseau (PXE)",
+          "Hdd": "Disque dur",
+          "Cd": "CD/DVD virtuel",
+          "BiosSetup": "Configuration BIOS",
+          "Utilities": "Lifecycle Controller",
+          "UefiTarget": "Cible UEFI",
+          "SDCard": "Carte SD"
+        }
+      }
+    },
+    "number": {
+      "fan_speed": {
+        "name": "Vitesse ventilateurs"
+      }
+    },
+    "text": {
+      "lcd_text": {
+        "name": "Texte écran LCD"
+      }
+    }
+  },
+  "services": {
+    "set_lcd_text": {
+      "name": "Écrire sur l'écran LCD",
+      "description": "Affiche un message perso sur l'écran en façade (passe en mode Texte perso).",
+      "fields": {
+        "text": {
+          "name": {
+            "name": "Texte"
+          },
+          "description": {
+            "name": "62 caractères max, les accents sont retirés."
+          }
+        },
+        "config_entry_id": {
+          "name": "Serveur",
+          "description": "Seulement si tu as plusieurs serveurs."
+        }
+      }
+    },
+    "set_fan_speed": {
+      "name": "Régler les ventilateurs",
+      "description": "Passe les ventilateurs en manuel à la vitesse donnée.",
+      "fields": {
+        "speed": {
+          "name": "Vitesse",
+          "description": "Pourcentage (0-100)."
+        },
+        "config_entry_id": {
+          "name": "Serveur",
+          "description": "Seulement si tu as plusieurs serveurs."
+        }
+      }
+    },
+    "fan_auto": {
+      "name": "Ventilateurs en auto",
+      "description": "Rend le contrôle des ventilateurs à l'iDRAC.",
+      "fields": {
+        "config_entry_id": {
+          "name": "Serveur",
+          "description": "Seulement si tu as plusieurs serveurs."
+        }
+      }
+    }
+  }
+}

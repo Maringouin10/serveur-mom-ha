@@ -1,0 +1,5 @@
+{
+  "name": "Dell iDRAC + Proxmox",
+  "homeassistant": "2024.12.0",
+  "render_readme": true
+}

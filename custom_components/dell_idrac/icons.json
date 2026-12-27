@@ -1,0 +1,7 @@
+{
+  "services": {
+    "set_lcd_text": { "service": "mdi:monitor-edit" },
+    "set_fan_speed": { "service": "mdi:fan" },
+    "fan_auto": { "service": "mdi:fan-auto" }
+  }
+}
